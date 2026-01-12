@@ -1,0 +1,18 @@
+stages:
+  - validate
+  - deploy
+
+validate:
+  stage: validate
+  image: alpine
+  script:
+    - echo "CI/CD pipeline gestart"
+    - ls
+
+deploy:
+  stage: deploy
+  script:
+    - kubectl apply -f k8s/
+  when: manual
+  only:
+    - main
